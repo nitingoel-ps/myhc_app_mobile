@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet, ScrollView, SafeAreaView } from 'react-native';
 import { Button } from '../components/common/Button';
 import { Card } from '../components/common/Card';
+import { StatusBarBackground } from '../components/common/StatusBarBackground';
 import { theme } from '../constants/theme';
 
 export const SettingsScreen = () => {
@@ -21,13 +22,13 @@ export const SettingsScreen = () => {
     console.log('About app pressed');
   };
 
-  return (
+    return (
     <SafeAreaView style={styles.container}>
+      <StatusBarBackground />
       <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
         {/* Header Section */}
         <View style={styles.header}>
           <Text style={styles.title}>Settings</Text>
-          <Text style={styles.subtitle}>App preferences and account settings</Text>
         </View>
         
         {/* Account Settings Section */}
@@ -171,19 +172,22 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   header: {
-    padding: theme.spacing.lg,
-    backgroundColor: theme.colors.surface,
+    padding: theme.spacing.sm,
+    backgroundColor: theme.colors.teal,
     borderBottomWidth: 1,
     borderBottomColor: theme.colors.border,
+    marginTop: -44, // Extend header upward to cover the gap
+    paddingTop: 44 + theme.spacing.sm, // Reduced padding for thinner header
   },
   title: {
     ...theme.typography.title,
-    color: theme.colors.text,
-    marginBottom: theme.spacing.xs,
+    color: '#FFFFFF',
+    fontWeight: '600',
+    fontSize: 20,
   },
   subtitle: {
     ...theme.typography.body,
-    color: theme.colors.textSecondary,
+    color: 'rgba(255, 255, 255, 0.8)',
   },
   section: {
     padding: theme.spacing.lg,

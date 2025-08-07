@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet, ScrollView, SafeAreaView } from 'react-native';
 import { Button } from '../components/common/Button';
 import { Card } from '../components/common/Card';
+import { StatusBarBackground } from '../components/common/StatusBarBackground';
 import { theme } from '../constants/theme';
 
 export const HomeScreen = () => {
@@ -21,8 +22,9 @@ export const HomeScreen = () => {
     console.log('Chat with AI pressed');
   };
 
-  return (
+    return (
     <SafeAreaView style={styles.container}>
+      <StatusBarBackground />
       {/* Header Section - Matching web app */}
       <View style={styles.header}>
         <Text style={styles.headerTitle}>Home</Text>
@@ -197,16 +199,20 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: theme.colors.background,
   },
+
   header: {
     backgroundColor: theme.colors.teal,
-    paddingVertical: theme.spacing.md,
+    paddingVertical: theme.spacing.sm,
     paddingHorizontal: theme.spacing.lg,
     alignItems: 'center',
+    marginTop: -44, // Extend header upward to cover the gap
+    paddingTop: 44 + theme.spacing.sm, // Reduced padding for thinner header
   },
   headerTitle: {
-    ...theme.typography.subtitle,
+    ...theme.typography.title,
     color: '#FFFFFF',
     fontWeight: '600',
+    fontSize: 20,
   },
   scrollView: {
     flex: 1,
